@@ -54,6 +54,10 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
       }
       target.dataset.reveal = 'visible';
     }
+  }, { threshold: 0.02, rootMargin: '0px 0px -30px 0px' });
+
+  document.addEventListener('animationend', event => {
+    if (event.animationName === 'reveal-in') event.target.removeAttribute('data-reveal');
   });
 
   for (const target of document.querySelectorAll('[data-reveal]')) {
