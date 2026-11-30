@@ -128,3 +128,23 @@ footer p {max-width:80ch}
 @media(min-width:1001px) and (max-width:1190px){
   .services,.steps {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  [data-reveal="visible"] {
+    animation: reveal-in 420ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+}
+
+[data-reveal="visible"]:focus-within {
+  animation-duration: 0s;
+  animation-delay: 0s;
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

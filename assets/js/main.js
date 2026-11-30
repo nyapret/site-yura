@@ -39,3 +39,25 @@ document.addEventListener('click', event => {
   if (channel) reachGoal(channel.dataset.goal);
 });
 document.getElementById('contact-form').addEventListener('submit', () => reachGoal('form_submit'));
+
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    const groups = new Map();
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (target.matches('article, li')) {
+        const group = target.parentElement;
+        const index = groups.get(group) || 0;
+        target.style.setProperty('--reveal-delay', Math.min(index, 3) * 65 + 'ms');
+        groups.set(group, index + 1);
+      }
+      target.dataset.reveal = 'visible';
+    }
+  });
+
+  for (const target of document.querySelectorAll('[data-reveal]')) {
+    target.dataset.reveal = 'pending';
+    observer.observe(target);
+  }
+}
