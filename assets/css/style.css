@@ -93,6 +93,7 @@ dt {color:var(--muted); font-size:14px; margin-top:14px}
 .channels small {color:#b7cfbf}
 #whatsapp-placeholder {display:none; color:#cbd4cd}
 #whatsapp-placeholder:target {display:block}
+.location-map {aspect-ratio:1280 / 500; padding:0; margin-bottom:clamp(52px,6vw,92px)}
 footer {background:#111513; padding:32px 0; color:var(--muted)}
 footer summary {color:var(--white)}
 footer p {max-width:80ch}
@@ -105,6 +106,7 @@ footer p {max-width:80ch}
   nav a {padding:10px}
 }
 @media(max-width:720px){
+  .location-map {aspect-ratio:4 / 3}
   .hero-grid,.split,.case {grid-template-columns:minmax(0,1fr); gap:24px}
   .case {gap:0}
   .hero-art img {aspect-ratio:2.1}
