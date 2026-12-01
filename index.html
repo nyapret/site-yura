@@ -215,11 +215,25 @@
 </article>
 </div>
 </section>
-<section class="light" id="how">
+<section class="light" id="how" aria-labelledby="how-title">
 <div class="wrap">
-<h2 data-reveal>Как проходит работа</h2>
+<h2 id="how-title">Как проходит работа</h2>
+<div class="step-visual" aria-hidden="true">
+<div class="step-frame">
+<img src="assets/img/steps/1.jpg" alt="">
+<img src="assets/img/steps/2.jpg" alt="">
+<img src="assets/img/steps/3.jpg" alt="">
+<img src="assets/img/steps/4.jpg" alt="">
+</div>
+</div>
+<div class="step-details">
+<div class="step-controls" hidden>
+<span class="step-count" role="status"></span><i aria-hidden="true"></i>
+<button type="button" aria-label="Предыдущий этап">←</button>
+<button type="button" aria-label="Следующий этап">→</button>
+</div>
 <div class="steps">
-<article data-reveal>
+<article>
 <div class="step-no">01<svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M3 6h5l2-3h5l2 3h4v14H3z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/>
 </svg>
@@ -227,7 +241,7 @@
 <h3>Отправьте фотографии</h3>
 <p>Пришлите фотографии стекла или кузова в любой удобный для вас мессенджер. Также можно просто позвонить нам.</p>
 </article>
-<article data-reveal>
+<article>
 <div class="step-no">02<svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6"/>
 </svg>
@@ -236,7 +250,7 @@
 <p>Изучим фотографии, оценим состояние поверхности, расскажем о возможных способах восстановления и сориентируем по стоимости.</p>
 <p>Если для точной оценки потребуется личный осмотр, обязательно сообщим об этом заранее.</p>
 </article>
-<article data-reveal>
+<article>
 <div class="step-no">03<svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M3 6h18v15H3z M7 3v6 M17 3v6 M3 11h18"/>
 </svg>
@@ -244,7 +258,7 @@
 <h3>Согласуем условия</h3>
 <p>Обсудим объём работ, удобные дату и время, а также место проведения. До начала работ вы будете знать, что именно предстоит сделать и сколько это будет стоить.</p>
 </article>
-<article data-reveal>
+<article>
 <div class="step-no">04<svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M12 2l8 4v6q0 6-8 10-8-4-8-10V6z M8 12l3 3 5-6"/>
 </svg>
@@ -252,6 +266,7 @@
 <h3>Выполним работу и проверим результат</h3>
 <p>Аккуратно выполним необходимые работы, проверим результат и покажем его вам.</p>
 </article>
+</div>
 </div>
 </div>
 </section>

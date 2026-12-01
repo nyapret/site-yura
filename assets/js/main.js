@@ -83,3 +83,66 @@ document.getElementById('copy-address').addEventListener('click', async () => {
 document.getElementById('route-options').addEventListener('toggle', () => {
   copyStatus.textContent = '';
 });
+
+{
+  const processSection = document.getElementById('how');
+  const stage = processSection.querySelector('.wrap');
+  const chapters = [...stage.querySelectorAll('article')];
+  const controls = stage.querySelector('.step-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const count = controls.querySelector('.step-count');
+  const frames = stage.querySelectorAll('.step-frame img');
+  const markers = chapters.map(chapter => chapter.querySelector('.step-no'));
+  controls.hidden = false;
+  processSection.classList.add('is-interactive');
+  let activeStep;
+
+  function showStep(index) {
+    if (index === activeStep) return;
+    activeStep = index;
+    chapters.forEach((chapter, i) => {
+      chapter.hidden = i !== index;
+      frames[i].classList.toggle('is-active', i === index);
+    });
+    count.textContent = markers[index].textContent.trim() + ' / ' + String(chapters.length).padStart(2, '0');
+    previous.disabled = index === 0;
+    next.disabled = index === chapters.length - 1;
+  }
+
+  function stageOffset() {
+    return parseFloat(getComputedStyle(stage).top) - processSection.getBoundingClientRect().top;
+  }
+
+  function syncStep() {
+    const distance = processSection.offsetHeight - stage.offsetHeight;
+    if (distance > 0) {
+      const index = Math.floor(stageOffset() / distance * chapters.length);
+      showStep(Math.max(0, Math.min(chapters.length - 1, index)));
+    }
+  }
+
+  function goToStep(index) {
+    const distance = processSection.offsetHeight - stage.offsetHeight;
+    if (distance <= 0) return showStep(index);
+    window.scrollTo({
+      top: window.scrollY - stageOffset() + distance * (index + .15) / chapters.length,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  previous.addEventListener('click', () => goToStep(activeStep - 1));
+  next.addEventListener('click', () => goToStep(activeStep + 1));
+  let scrollFrame;
+  function scheduleScroll() {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = requestAnimationFrame(syncStep);
+  }
+  window.addEventListener('scroll', scheduleScroll, { passive: true });
+  window.addEventListener('resize', scheduleScroll);
+  const scrollObserver = new ResizeObserver(scheduleScroll);
+  scrollObserver.observe(stage);
+  scrollObserver.observe(processSection);
+  scrollObserver.observe(document.body);
+  showStep(0);
+  syncStep();
+}
