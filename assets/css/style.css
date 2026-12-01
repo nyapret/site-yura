@@ -151,3 +151,21 @@ footer p {max-width:80ch}
   from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.address-trigger {padding:6px 0; color:var(--white); border:0; background:none; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px}
+.address-trigger:is(:hover,:focus-visible) {color:var(--accent); text-decoration-thickness:2px}
+#route-options {width:min(19rem,calc(100% - 32px)); padding:18px; border:1px solid var(--muted); border-radius:12px; background:var(--panel); color:var(--white)}
+#route-title {display:block; margin-bottom:8px}
+#route-options :is(a,button) {display:flex; align-items:center; gap:12px; width:100%; padding:10px 8px; border:0; background:none; color:inherit; text-align:left; text-decoration:none}
+#route-options svg {width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round}
+#route-options :is(a,button):is(:hover,:focus-visible) {background:var(--green); color:var(--white)}
+@media (prefers-color-scheme:light) {
+  #route-options {background:var(--white); color:var(--bg)}
+  #route-options #copy-status {color:var(--green)}
+}
+#copy-status {color:var(--muted)}
+@media (prefers-reduced-motion:no-preference) {
+  #route-options {opacity:0; transform:translateY(5px); transition:opacity 180ms,transform 180ms ease-out,display 180ms allow-discrete,overlay 180ms allow-discrete}
+  #route-options:popover-open {opacity:1; transform:none}
+  @starting-style {#route-options:popover-open {opacity:0; transform:translateY(5px)}}
+}

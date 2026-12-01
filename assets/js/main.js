@@ -65,3 +65,21 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     observer.observe(target);
   }
 }
+
+const addressTrigger = document.querySelector('.address-trigger');
+const copyStatus = document.getElementById('copy-status');
+let copyTimer;
+document.getElementById('copy-address').addEventListener('click', async () => {
+  clearTimeout(copyTimer);
+  try {
+    await navigator.clipboard.writeText(addressTrigger.textContent.trim());
+    copyStatus.textContent = 'Скопировано';
+  } catch {
+    copyStatus.textContent = 'Скопируйте вручную: ' + addressTrigger.textContent.trim();
+    return;
+  }
+  copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 1800);
+});
+document.getElementById('route-options').addEventListener('toggle', () => {
+  copyStatus.textContent = '';
+});

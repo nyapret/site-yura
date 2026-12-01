@@ -322,6 +322,26 @@
 <h2 data-reveal>Есть задача? Давайте обсудим</h2>
 <p>Пришлите фотографии повреждения или поверхности. Посмотрим, что можно сделать, расскажем о возможных вариантах восстановления и сориентируем по стоимости.</p>
 <p>Москва и ближнее Подмосковье<br>Ежедневно, 9:00–21:00<br>В мастерской и с выездом к клиенту</p>
+<button class="address-trigger" title="Проложить маршрут" popovertarget="route-options">Москва, 55.636636, 37.536452</button>
+<div id="route-options" popover role="group" aria-labelledby="route-title">
+<strong id="route-title">Проложить маршрут</strong>
+<a href="https://yandex.ru/maps/?rtext=~55.636636,37.536452&amp;rtt=auto" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>
+Яндекс Карты</a>
+<a href="yandexnavi://build_route_on_map?lat_to=55.636636&amp;lon_to=37.536452">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-3-8-8-3Z"/></svg>
+Яндекс Навигатор</a>
+<a href="https://2gis.ru/directions/points/%7C37.536452%2C55.636636" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5Z M3 13l9 5 9-5 M3 17l9 5 9-5"/></svg>
+2ГИС</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=55.636636,37.536452" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 10-10 10L2 12Z M9 15v-4h7m-3-3 3 3-3 3"/></svg>
+Google Карты</a>
+<button id="copy-address" type="button">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8z M5 16H3V3h12v2"/></svg>
+Скопировать адрес</button>
+<span role="status" id="copy-status"></span>
+</div>
 </div>
 <div data-reveal class="channels">
 <h3>Как вам удобнее связаться?</h3>
