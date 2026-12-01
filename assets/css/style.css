@@ -24,6 +24,7 @@ h1 {font-size:clamp(24px,8.6cqw,60px); letter-spacing:-.052em}
 h2 {font-size:clamp(27px,3vw,46px); letter-spacing:-.045em; margin-bottom:28px}
 h3 {font-size:clamp(18px,1.45vw,24px); letter-spacing:-.035em; line-height:1.32}
 p {margin:0 0 1em}
+.reading-progress {position:fixed; inset:0 0 auto; height:2px; background:var(--green); z-index:6; transform:scaleX(0); transform-origin:left; pointer-events:none}
 .skip {position:fixed; left:1rem; top:-80px; background:white; color:black; z-index:9}
 .skip:focus {top:1rem}
 header {position:sticky; top:0; z-index:5; background:var(--white); color:var(--bg); border-bottom:1px solid #b7c2b9}
