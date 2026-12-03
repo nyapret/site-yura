@@ -95,9 +95,14 @@ dt {color:var(--muted); font-size:14px; margin-top:14px}
 #whatsapp-placeholder {display:none; color:#cbd4cd}
 #whatsapp-placeholder:target {display:block}
 .location-map {aspect-ratio:1280 / 500; padding:0; margin-bottom:clamp(52px,6vw,92px)}
-footer {background:#111513; padding:32px 0; color:var(--muted)}
+footer {background:#111513; padding:clamp(24px,4vw,48px) 0; color:var(--muted)}
+footer .wrap {display:grid; gap:8px}
+footer strong {font:600 1.15rem/1.4 Unbounded,Arial,sans-serif; color:var(--white)}
+@media (min-width:720px) {
+  footer .wrap {grid-template-columns:1fr minmax(0,62ch); align-items:baseline; gap:32px}
+}
 footer summary {color:var(--white)}
-footer p {max-width:80ch}
+footer p {max-width:62ch; margin:4px 0 0; line-height:1.65}
 @media(max-width:1000px){
   .services,.steps {grid-template-columns:repeat(2,minmax(0,1fr))}
   .menu {display:block; background:none; border:1px solid #b8c3bb; border-radius:6px; width:46px; height:46px}
