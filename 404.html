@@ -9,6 +9,64 @@
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <style>
+    /* Match the homepage gutter even when this short page fits the viewport. */
+    html { scrollbar-gutter: stable; }
+
+    .glass-preview {
+      position: relative;
+      width: min(100%, 512px);
+      justify-self: center;
+    }
+    .glass-preview input, .glass-clean {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+    }
+    .glass-preview input { z-index: 1; }
+    .glass-preview:has(input:focus-visible) {
+      outline: 3px solid #d68a3e;
+      outline-offset: 3px;
+    }
+    .glass-clean { pointer-events: none; transition: opacity .45s ease-in-out; }
+    .glass-preview input:checked + .glass-clean { opacity: 1; }
+    @media (hover: hover) and (pointer: fine) {
+      .glass-preview {
+        --x: 0px;
+        --y: 0px;
+        --radius: clamp(40px, 6vw, 68px);
+        overflow: clip;
+      }
+      .glass-preview input:not(:checked) + .glass-clean {
+        mask-image: radial-gradient(circle var(--radius), black 76%, transparent 100%);
+        mask-size: calc(2 * var(--radius)) calc(2 * var(--radius));
+        mask-position: calc(var(--x) - var(--radius)) calc(var(--y) - var(--radius));
+        mask-repeat: no-repeat;
+      }
+      .glass-preview::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: calc(2.1 * var(--radius));
+        aspect-ratio: 1;
+        transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%));
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity .45s ease-in-out;
+        background: radial-gradient(circle var(--radius), transparent 84%, #55a77b40 91%, #f3fff2d9 94%, #55a77b55 97%, transparent 105%);
+      }
+      .glass-preview.is-polishing::after { will-change: transform, opacity; }
+      .glass-preview.is-polishing input + .glass-clean,
+      .glass-preview.is-polishing::after { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glass-preview::after { transition: none; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>
@@ -30,9 +88,64 @@
             <a class="btn outline" href="tel:+79774560456">Позвонить</a>
           </div>
         </div>
-        <img class="master-mascot" src="/assets/img/404-cat.webp" width="900" height="900" alt="Фирменный кот Полиркот">
+        <figure class="glass-preview">
+          <img class="master-mascot" src="/assets/img/cat-damaged.webp?v=4" width="960" height="960" alt="Кот Полиркот держит автомобильное стекло">
+          <input type="checkbox" aria-label="Показать стекло после полировки">
+          <img class="glass-clean" src="/assets/img/cat-clean.webp?v=4" width="960" height="960" alt="">
+        </figure>
       </div>
     </section>
   </main>
+  <script>
+    const preview = document.querySelector('.glass-preview');
+    const toggle = preview.querySelector('input');
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    let frame = null;
+    let clientX, clientY;
+
+    function hideLens() {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      preview.classList.remove('is-polishing');
+    }
+
+    function drawLens() {
+      frame = null;
+      const bounds = preview.getBoundingClientRect();
+      preview.style.setProperty('--x', (clientX - bounds.left) + 'px');
+      preview.style.setProperty('--y', (clientY - bounds.top) + 'px');
+      if (!preview.classList.contains('is-polishing')) {
+        toggle.checked = false;
+        preview.classList.add('is-polishing');
+      }
+    }
+
+    function moveLens(event) {
+      if (!finePointer.matches || event.pointerType !== 'mouse' || document.hidden) {
+        hideLens();
+        return;
+      }
+      clientX = event.clientX;
+      clientY = event.clientY;
+      if (frame === null) frame = requestAnimationFrame(drawLens);
+    }
+
+    preview.addEventListener('pointerenter', moveLens);
+    preview.addEventListener('pointermove', moveLens);
+    preview.addEventListener('pointerleave', hideLens);
+    preview.addEventListener('pointercancel', hideLens);
+    finePointer.addEventListener('change', hideLens);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) hideLens();
+    });
+
+    toggle.addEventListener('click', event => {
+      if (event.detail && (frame !== null || preview.classList.contains('is-polishing'))) {
+        event.preventDefault();
+      } else {
+        hideLens();
+      }
+    });
+  </script>
 </body>
 </html>
