@@ -219,3 +219,9 @@ footer p {max-width:62ch; margin:4px 0 0; line-height:1.65}
   #how.is-interactive .wrap {position:relative;height:auto;top:0}
   #how.is-interactive .step-visual {padding-block:12px;height:min(90vw,420px)}
 }
+
+.policy {max-width:72ch; padding-block:clamp(36px,6vw,80px); overflow-wrap:anywhere}
+.policy h1 {font-size:clamp(24px,5vw,48px); hyphens:auto}
+.policy h2 {font-size:clamp(21px,3vw,30px); margin:2rem 0 1rem}
+.policy .note {margin-bottom:2rem}
+.policy li + li {margin-top:.45em}
